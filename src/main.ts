@@ -144,8 +144,8 @@ export default class NoteToolbarPlugin extends Plugin {
 			this.adapters.updateAdapters();
 		
 			// has to be done on plugin load
-			const internalPlugins = this.app.internalPlugins;
-			this.listeners.workspace.workspacesPlugin = internalPlugins.getPluginById('workspaces') as WorkspacesPlugin;
+			const workspacesPlugin = this.app.internalPlugins?.getPluginById?.('workspaces') as WorkspacesPlugin | undefined;
+			if (workspacesPlugin) this.listeners.workspace.workspacesPlugin = workspacesPlugin;
 
 			// add icons specific to the plugin
 			SettingsIcons.register();

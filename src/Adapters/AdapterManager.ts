@@ -1,4 +1,5 @@
 import NoteToolbarPlugin from "main";
+import { FileExplorerPlugin, TFile, TFolder } from "obsidian";
 import { ItemType } from "Settings/NoteToolbarSettings";
 import { Adapter } from "./Adapter";
 import AdapterUtils from "./AdapterUtils";
@@ -40,8 +41,10 @@ export default class AdapterManager {
      * Updates status of other installed plugins we're interested in.
      */
     checkPlugins() {
-        const appPlugins = this.ntb.app.plugins.plugins;
-        const internalPlugins = this.ntb.app.internalPlugins.plugins;
+        // both registries are Obsidian internals; tolerate their absence so a
+        // rename degrades plugin detection instead of failing plugin load
+        const appPlugins = this.ntb.app.plugins?.plugins ?? {};
+        const internalPlugins = this.ntb.app.internalPlugins?.plugins ?? {};
         Object.keys(this.plugins).forEach(key => {
             this.plugins[key] = key in appPlugins;
         });
@@ -80,6 +83,24 @@ export default class AdapterManager {
 
     isInternalPluginEnabled(pluginId: string): boolean {
         return this.internalPluginsEnabled[pluginId] ?? false;        
+    }
+
+    /**
+     * Reveals a file or folder in the File Explorer core plugin.
+     * @param file file or folder to reveal
+     * @returns true if the reveal was performed; false if File Explorer is
+     * unavailable (disabled, or its internal API has changed)
+     */
+    revealInFileExplorer(file: TFile | TFolder): boolean {
+        try {
+            const fileExplorer = this.ntb.app.internalPlugins?.getEnabledPluginById?.('file-explorer') as FileExplorerPlugin | undefined;
+            if (!fileExplorer?.revealInFolder) return false;
+            fileExplorer.revealInFolder(file);
+            return true;
+        }
+        catch {
+            return false;
+        }
     }
 
 	/**

@@ -1,5 +1,5 @@
 import NoteToolbarPlugin from "main";
-import { Command, FileExplorerPlugin, ItemView, MarkdownView, Notice, PaneType, TFile, TFolder, WebViewerPlugin } from "obsidian";
+import { Command, ItemView, MarkdownView, Notice, PaneType, TFile, TFolder, WebViewerPlugin } from "obsidian";
 import { ErrorBehavior, ItemFocusType, ItemType, LINK_OPTIONS, ScriptConfig, ScriptContext, t, ToolbarItemSettings } from "Settings/NoteToolbarSettings";
 import { getItemFallbackName, getLinkUiTarget, insertTextAtCursor, isInstanceOf, isValidUri, putFocusInMenu } from "Utils/Utils";
 
@@ -127,7 +127,7 @@ export default class ToolbarItemHandler {
                 this.ntb.debug("- openLinkText: ", linkHref, " from: ", activeFilePath);
                 const fileOrFolder = this.ntb.app.vault.getAbstractFileByPath(linkHref);
                 if (fileOrFolder instanceof TFolder) {
-                    (this.ntb.app.internalPlugins.getEnabledPluginById('file-explorer') as FileExplorerPlugin).revealInFolder(fileOrFolder);
+                    if (!this.ntb.adapters.revealInFileExplorer(fileOrFolder)) this.ntb.debug("- revealInFileExplorer: File Explorer unavailable");
                 }
                 else if (fileOrFolder instanceof TFile && item?.linkAttr.target === 'modal') {
                     await this.ntb.api.modal(fileOrFolder, {
@@ -356,7 +356,7 @@ export default class ToolbarItemHandler {
         // this.debug('handleLinkFolder:', folder);
         const tFileOrFolder = folder ? this.ntb.app.vault.getAbstractFileByPath(folder) : undefined;
         if (tFileOrFolder instanceof TFolder) {
-            (this.ntb.app.internalPlugins.getEnabledPluginById('file-explorer') as FileExplorerPlugin).revealInFolder(tFileOrFolder);
+            if (!this.ntb.adapters.revealInFileExplorer(tFileOrFolder)) this.ntb.debug("- revealInFileExplorer: File Explorer unavailable");
         }
         else {
             new Notice(
