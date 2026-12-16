@@ -1,6 +1,7 @@
 import { EditorView, Rect } from "@codemirror/view";
 import NoteToolbarPlugin from "main";
 import { App, Command, Editor, FileView, ItemView, MarkdownView, MarkdownViewModeType, PaneType, Platform } from "obsidian";
+import { getViewKey } from "Internals/ViewKey";
 import { COMMAND_DOES_NOT_EXIST, ComponentType, DefaultStyleType, ItemType, MOBILE_STYLE_COMPLIMENTS, MobileStyleType, ToolbarItemSettings, ToolbarSettings, ViewModeType, Visibility } from "Settings/NoteToolbarSettings";
 import { ScriptArgsParser } from "./ScriptArgsParser";
 
@@ -622,12 +623,12 @@ export function getLinkUiTarget(event: MouseEvent | KeyboardEvent | undefined): 
 /**
  * Gets a unique ID for the current view.
  * @param view to get the identifer for
- * @returns ID string, consisting of the leaf's ID and the view's file path
+ * @returns ID string, consisting of a plugin-assigned view key and the view's file path
  */
 export function getViewId(view: ItemView | null | undefined): string | undefined {
 	let viewId = undefined;
 	if (view instanceof FileView || view instanceof MarkdownView) {
-		viewId = `${view.leaf.id} ${view.file?.path}`;
+		viewId = `${getViewKey(view)} ${view.file?.path}`;
 		if (view instanceof MarkdownView) viewId += ` ${view.getMode()}`;
 	}
 	return viewId;

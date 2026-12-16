@@ -10,6 +10,7 @@ import GalleryView from 'Gallery/GalleryView';
 import HelpView from 'Help/HelpView';
 import TipView from 'Help/TipView';
 import WhatsNewView from 'Help/WhatsNewView';
+import { probeObsidianAnchors } from 'Internals/AnchorProbe';
 import CalloutListeners from 'Listeners/CalloutListeners';
 import DocumentListeners from 'Listeners/DocumentListeners';
 import MetadataListeners from 'Listeners/MetadataListeners';
@@ -180,6 +181,9 @@ export default class NoteToolbarPlugin extends Plugin {
 			this.listeners.view.register();
 			this.listeners.doc.register();	
 			this.listeners.window.register();
+
+			// warn (once per anchor) if Obsidian DOM landmarks have moved
+			probeObsidianAnchors(this);
 
 			// add commands
 			this.cli.register();

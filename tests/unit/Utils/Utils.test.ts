@@ -229,7 +229,7 @@ describe('getLinkUiTarget', () => {
 });
 
 describe('getViewId', () => {
-	it('combines leaf id, file path, and (for markdown) view mode', () => {
+	it('combines a plugin-assigned view key, file path, and (for markdown) view mode', () => {
 		// obsidian-test-mocks: views are built through the mock factories,
 		// starting from a configured in-memory app.
 		type MockApp = typeof import('obsidian-test-mocks/obsidian').App;
@@ -239,14 +239,17 @@ describe('getViewId', () => {
 			files: { 'Notes/Today.md': '# Today' },
 		});
 		const leaf = (WorkspaceLeaf as unknown as MockLeaf).create2__(app, 'test-leaf');
-		// The mocks store the leaf id internally (id__); production code
-		// reads leaf.id (declared in src/Types/types.d.ts, as in real
-		// Obsidian), so assign it, per the mocks' strict-proxy override
-		// pattern: assign first, then reads work.
-		(leaf as unknown as { id: string }).id = 'test-leaf';
 		const view = (MarkdownView as unknown as MockView).create2__(leaf);
 		view.file = app.vault.getFileByPath('Notes/Today.md');
-		expect(getViewId(view as unknown as MarkdownView)).toBe('test-leaf Notes/Today.md source');
+		// the key is plugin-assigned (no longer the internal leaf.id), so
+		// assert its contract: numeric, stable per view, distinct per view
+		const viewId = getViewId(view as unknown as MarkdownView);
+		expect(viewId).toMatch(/^\d+ Notes\/Today\.md source$/);
+		expect(getViewId(view as unknown as MarkdownView)).toBe(viewId);
+		const otherLeaf = (WorkspaceLeaf as unknown as MockLeaf).create2__(app, 'other-leaf');
+		const otherView = (MarkdownView as unknown as MockView).create2__(otherLeaf);
+		otherView.file = app.vault.getFileByPath('Notes/Today.md');
+		expect(getViewId(otherView as unknown as MarkdownView)).not.toBe(viewId);
 		expect(getViewId(null)).toBeUndefined();
 		expect(getViewId(undefined)).toBeUndefined();
 	});

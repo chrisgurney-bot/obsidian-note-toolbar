@@ -1,6 +1,7 @@
 import { Rect } from "@codemirror/view";
 import NoteToolbarPlugin from "main";
 import { FrontMatterCache, getIcon, ItemView, MarkdownView, Menu, MenuItem, MenuPositionDef, Notice, Platform, setIcon, setTooltip, TFile, TFolder } from "obsidian";
+import { getViewKey } from "Internals/ViewKey";
 import { DefaultStyleType, ErrorBehavior, ItemType, LocalVar, MobileStyleType, OBSIDIAN_UI_ELEMENTS, PositionType, ScriptContext, t, ToggleUiStateType, ToolbarItemSettings, ToolbarSettings, ToolbarStyle, VIEW_TYPE_GALLERY, VIEW_TYPE_HELP, VIEW_TYPE_WHATS_NEW } from "Settings/NoteToolbarSettings";
 import { calcComponentVisToggles, getItemDisplayText, getItemFallbackName, getViewId, hasStyle, isInstanceOf, isValidUri, putFocusInMenu, waitFor } from "Utils/Utils";
 
@@ -1236,13 +1237,13 @@ export default class ToolbarRenderer {
 	 * @param toolbar ToolbarSettings to get values from.
 	 * @param activeFile TFile to update toolbar for.
 	 * @param currentView ItemView to update toolbar within.
-	 * @returns the leaf id and the update key for this pass.
+	 * @returns the view key id and the update key for this pass.
 	 */
-	private getUpdateKey(toolbar: ToolbarSettings, activeFile: TFile | null, currentView: ItemView | null): { leafId: string | undefined; updateKey: string } {
-		const viewKey = getViewId(currentView) ?? `${currentView?.leaf?.id ?? ''} ${currentView?.getViewType() ?? ''}`;
+	private getUpdateKey(toolbar: ToolbarSettings, activeFile: TFile | null, currentView: ItemView | null): { viewKeyId: string | undefined; updateKey: string } {
+		const viewKey = getViewId(currentView) ?? `${currentView ? getViewKey(currentView) : ''} ${currentView?.getViewType() ?? ''}`;
 		const theme = activeDocument.body.getAttribute('data-ntb-csstheme') ?? '';
 		const updateKey = [toolbar.uuid, toolbar.updated, activeFile?.path ?? '', viewKey, theme].join('|');
-		return { leafId: currentView?.leaf?.id, updateKey };
+		return { viewKeyId: currentView ? String(getViewKey(currentView)) : undefined, updateKey };
 	}
 
 	/**
@@ -1276,8 +1277,8 @@ export default class ToolbarRenderer {
 		}
 
 		// a no-change update is one with the same toolbar, file, view, mode, and theme as the last update for this leaf
-		const { leafId, updateKey } = this.getUpdateKey(toolbar, activeFile, currentView);
-		const isNoChange = leafId ? this.lastUpdateKeys[leafId] === updateKey : false;
+		const { viewKeyId, updateKey } = this.getUpdateKey(toolbar, activeFile, currentView);
+		const isNoChange = viewKeyId ? this.lastUpdateKeys[viewKeyId] === updateKey : false;
 
 		// build the item lookup once, instead of scanning all toolbars for every item
 		const itemById = new Map<string, ToolbarItemSettings>();
@@ -1377,7 +1378,7 @@ export default class ToolbarRenderer {
 		}
 
 		// record this pass, so the next identical pass can skip static items
-		if (leafId) this.lastUpdateKeys[leafId] = updateKey;
+		if (viewKeyId) this.lastUpdateKeys[viewKeyId] = updateKey;
 
 		// re-align bottom toolbar in case width changed 
 		if (currentPosition === PositionType.Bottom) {

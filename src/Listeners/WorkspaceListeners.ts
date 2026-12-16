@@ -1,5 +1,6 @@
 import NoteToolbarPlugin from "main";
 import { Editor, ItemView, MarkdownViewModeType, Menu, Platform, TAbstractFile, TFile, WorkspaceLeaf, WorkspacesPlugin } from "obsidian";
+import { probeObsidianAnchors } from "Internals/AnchorProbe";
 import { LocalVar } from "Settings/NoteToolbarSettings";
 import { getViewId } from "Utils/Utils";
 import EditorMenu from "../Toolbar/EditorMenu";
@@ -59,6 +60,7 @@ export default class WorkspaceListeners {
 			this.nativeChrome = nativeChrome;
 			window.setTimeout(() => this.ntb.render.renderForAllLeaves(), 300);
 		}
+		probeObsidianAnchors(this.ntb);
 	};
 
 	/**
