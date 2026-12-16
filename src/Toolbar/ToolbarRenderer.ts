@@ -285,8 +285,9 @@ export default class ToolbarRenderer {
 				}
                 break;
             case PositionType.TabBar: {
-                const viewActionsEl = viewEl?.querySelector('.view-actions') as HTMLElement;
-                viewActionsEl.insertAdjacentElement('afterbegin', embedBlock);
+                const viewActionsEl = viewEl?.querySelector('.view-actions') as HTMLElement | null;
+                if (viewActionsEl) viewActionsEl.insertAdjacentElement('afterbegin', embedBlock);
+                else this.ntb.debug("> renderToolbar: Unable to find .view-actions to insert toolbar");
                 break;
             }
             case PositionType.Top: {

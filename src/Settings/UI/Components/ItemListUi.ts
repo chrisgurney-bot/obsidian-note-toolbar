@@ -70,8 +70,9 @@ export default class ItemListUi {
         if (this.toolbar.items.length > 8) {
             this.ntb.registerDomEvent(itemsSetting.infoEl, 'click', (event) => {
                 // ignore the "Learn more" link
-                if (!(isInstanceOf(event.targetNode, HTMLElement) && 
-                    event.targetNode.matches('a.note-toolbar-setting-focussable-link'))) {
+                const learnMoreTarget = event.targetNode ?? event.target;
+                if (!(isInstanceOf(learnMoreTarget, HTMLElement) &&
+                    learnMoreTarget.matches('a.note-toolbar-setting-focussable-link'))) {
                     this.handleItemListToggle(settingsDiv);
                 }
             });

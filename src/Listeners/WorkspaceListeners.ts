@@ -98,7 +98,7 @@ export default class WorkspaceListeners {
 
 		// if workspace changed, render all toolbars, otherwise just render the toolbar for the active view (#367)
 		// on phones we can just render for the active view
-		const workspace = this.workspacesPlugin?.instance.activeWorkspace;
+		const workspace = this.workspacesPlugin?.instance?.activeWorkspace;
 		if (!Platform.isPhone && workspace !== this.activeWorkspace) {
 			this.ntb.render.renderForAllLeaves();
 			this.activeWorkspace = workspace;

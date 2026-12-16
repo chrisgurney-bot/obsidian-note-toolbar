@@ -400,7 +400,10 @@ function formatScriptItem(
  * @returns 
  */
 function getFileUri(ntb: NoteToolbarPlugin, file: TFile) {
-    const basePath = (ntb.app.vault.adapter as FileSystemAdapter).getBasePath();
-    return `file://${encodeURI(`${basePath}/${file.path}`)}`;
+    // on mobile the adapter is not a FileSystemAdapter; fall back to the
+    // vault-relative path instead of throwing inside error handling
+    const adapter = ntb.app.vault.adapter;
+    const basePath = adapter instanceof FileSystemAdapter ? adapter.getBasePath() : '';
+    return `file://${encodeURI(basePath ? `${basePath}/${file.path}` : file.path)}`;
 }
 

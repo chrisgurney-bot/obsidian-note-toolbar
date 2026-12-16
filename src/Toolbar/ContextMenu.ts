@@ -29,7 +29,7 @@ export default class ContextMenu {
 
 		// figure out what item was clicked on (if any)
 		let toolbarItemEl: Element | null;
-		if (isInstanceOf(event.targetNode, HTMLLIElement)) {
+		if (isInstanceOf(event.targetNode ?? event.target, HTMLLIElement)) {
 			toolbarItemEl = (event.target as Element).querySelector('.cg-note-toolbar-item');
 		}
 		else {

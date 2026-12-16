@@ -28,8 +28,6 @@ declare global {
 
 declare module "obsidian" {
 
-    export function getLanguage(): string;
-
     interface App {
         // allows access to commands for execution
         commands: {
@@ -60,9 +58,6 @@ declare module "obsidian" {
             open(): void;
             openTabById(id: string): SettingTab;
         }
-        viewRegistry: {
-            getTypeByExtension(extension: string): string | null;
-        };
     }
 
     // interface CanvasView extends TextFileView {
@@ -86,11 +81,6 @@ declare module "obsidian" {
 
     interface FileExplorerPlugin extends Plugin {
         revealInFolder(fileFolder: TFile | TFolder): void;
-    }
-
-    // allows access to the path of the vault, for the {{vault_path}} var
-    interface FileSystemAdapter extends DataAdapter {
-        getBasePath(): string;
     }
 
     // allows us to check if current view is in source mode

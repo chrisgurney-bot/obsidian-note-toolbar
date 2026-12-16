@@ -387,7 +387,10 @@ export default class NoteToolbarSettingTab extends PluginSettingTab {
 					if (currentFocussed) {
 						const buttonSelector = `.setting-item-control > button.${currentFocussed.className}`;
 						const toolbarButtonEls = Array.from(toolbarListDiv.querySelectorAll<HTMLElement>(buttonSelector))
-							.filter((btn) => getComputedStyle(btn.closest('.setting-item')!).display !== 'none');
+							.filter((btn) => {
+						const settingItem = btn.closest('.setting-item');
+						return !settingItem || getComputedStyle(settingItem).display !== 'none';
+					});
 						const currentIndex = toolbarButtonEls.indexOf(currentFocussed);
 						switch (keyEvent.key) {
 							case 'ArrowUp':
@@ -522,7 +525,10 @@ export default class NoteToolbarSettingTab extends PluginSettingTab {
 						case 'ArrowDown': {
 							const selector = '.note-toolbar-setting-toolbar-list .ntb-tbar-edit';
 							const toolbarButtonEls = Array.from(this.containerEl.querySelectorAll<HTMLElement>(selector))
-								.filter((btn) => getComputedStyle(btn.closest('.setting-item')!).display !== 'none');
+								.filter((btn) => {
+						const settingItem = btn.closest('.setting-item');
+						return !settingItem || getComputedStyle(settingItem).display !== 'none';
+					});
 							if (toolbarButtonEls.length > 0) toolbarButtonEls[0].focus();
 							e.preventDefault();
 							break;
@@ -633,8 +639,9 @@ export default class NoteToolbarSettingTab extends PluginSettingTab {
 	): void {
 		this.ntb.registerDomEvent(setting.infoEl, 'click', (event) => {
 			// ignore the "Learn more" link
-			if (!(isInstanceOf(event.targetNode, HTMLElement) && 
-				event.targetNode.matches('a.note-toolbar-setting-focussable-link'))) {
+			const learnMoreTarget = event.targetNode ?? event.target;
+			if (!(isInstanceOf(learnMoreTarget, HTMLElement) &&
+				learnMoreTarget.matches('a.note-toolbar-setting-focussable-link'))) {
 				this.handleSettingToggle(containerSelector, section, callback);
 			}
 		});

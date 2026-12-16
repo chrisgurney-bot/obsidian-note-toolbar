@@ -78,8 +78,15 @@ export default class HotkeyHelper {
 	}
 
 	getHotkeysForCommand(command: Command): (KeymapInfo | Hotkey)[] | undefined {
-		const commandManagerKeys = this.ntb.app.hotkeyManager.getHotkeys(command.id) as (KeymapInfo | Hotkey)[] | undefined;
-		return commandManagerKeys ?? command.hotkeys;
+		// hotkeyManager is an Obsidian internal; hints are decorative and must
+		// never throw into the menu/settings render paths that read them
+		try {
+			const commandManagerKeys = this.ntb.app.hotkeyManager?.getHotkeys?.(command.id) as (KeymapInfo | Hotkey)[] | undefined;
+			return commandManagerKeys ?? command.hotkeys;
+		}
+		catch {
+			return command.hotkeys;
+		}
 	}
 
     getHotkeyEl(command: Command): HTMLElement | undefined {

@@ -192,9 +192,19 @@ export default class PluginUtils {
 				// TODO: support other file types here?
 				if (!editor) return;
 				
-				const editorView = editor.cm as EditorView;
+				// Editor.cm is an Obsidian internal; if it moves, cursor geometry
+				// degrades to no result (callers fall back) instead of throwing
+				const editorView = editor.cm as EditorView | undefined;
+				const coordsAtPos = (offset: number) => {
+					try {
+						return editorView?.coordsAtPos?.(offset) ?? null;
+					}
+					catch {
+						return null;
+					}
+				};
 				const cursorOffset = editor.posToOffset(editor.getCursor());
-				const cursorCoords = editorView.coordsAtPos(cursorOffset);
+				const cursorCoords = coordsAtPos(cursorOffset);
 		
 				if (cursorCoords) {
 					result = {
@@ -212,8 +222,8 @@ export default class PluginUtils {
 					const fromOffset = editor.posToOffset(selectionRange.anchor);
 					const toOffset = editor.posToOffset(selectionRange.head);
 					
-					const startCoords = editorView.coordsAtPos(fromOffset);
-					const endCoords = editorView.coordsAtPos(toOffset);
+					const startCoords = coordsAtPos(fromOffset);
+					const endCoords = coordsAtPos(toOffset);
 					
 					if (startCoords && endCoords) {
 						result = {
