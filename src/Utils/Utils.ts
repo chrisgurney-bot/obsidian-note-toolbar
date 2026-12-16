@@ -10,6 +10,11 @@ export default class PluginUtils {
 		private ntb: NoteToolbarPlugin
 	) {}
 
+	/** True while Obsidian's native interface is active. */
+	hasNativeChrome(): boolean {
+		return activeDocument.body.classList.contains('has-native-chrome');
+	}
+
 	/**
 	 * Item visibility: Returns the values of the toggles to show in the UI based on the platform value provided;
 	 * toggle values are the opposite of the Platform values.
@@ -794,6 +799,53 @@ export function toolbarHasMenu(toolbar: ToolbarSettings): boolean {
 	return toolbar.items.some(item => 
 		(item.linkAttr.type === ItemType.Menu) && (item.link)
 	);
+}
+
+export interface ToolbarCategoryGroup {
+	category: string | null;
+	toolbars: ToolbarSettings[];
+}
+
+/** Groups toolbars by category, uncategorized first. */
+export function groupToolbarsByCategory(toolbars: ToolbarSettings[]): ToolbarCategoryGroup[] {
+	const uncategorized: ToolbarSettings[] = [];
+	const groupsByKey = new Map<string, ToolbarCategoryGroup>();
+	for (const toolbar of toolbars) {
+		const category = toolbar.category?.trim();
+		if (!category) {
+			uncategorized.push(toolbar);
+			continue;
+		}
+		const key = category.toLowerCase();
+		let group = groupsByKey.get(key);
+		if (!group) {
+			group = { category, toolbars: [] };
+			groupsByKey.set(key, group);
+		}
+		group.toolbars.push(toolbar);
+	}
+	const byName = (a: ToolbarSettings, b: ToolbarSettings) => a.name.localeCompare(b.name);
+	uncategorized.sort(byName);
+	const groups = Array.from(groupsByKey.values())
+		.sort((a, b) => (a.category ?? '').localeCompare(b.category ?? ''));
+	for (const group of groups) group.toolbars.sort(byName);
+	return uncategorized.length > 0
+		? [{ category: null, toolbars: uncategorized }, ...groups]
+		: groups;
+}
+
+/** Returns the distinct toolbar categories, sorted. */
+export function getToolbarCategories(toolbars: ToolbarSettings[]): string[] {
+	return groupToolbarsByCategory(toolbars)
+		.map((group) => group.category)
+		.filter((category): category is string => category !== null);
+}
+
+/** Normalizes a category value against existing categories. */
+export function normalizeToolbarCategory(value: string, existingCategories: string[]): string | undefined {
+	const category = value.trim();
+	if (!category) return undefined;
+	return existingCategories.find((existing) => existing.toLowerCase() === category.toLowerCase()) ?? category;
 }
 
 /**
