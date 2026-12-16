@@ -1,60 +1,11 @@
-import { getLanguage, PaneType, TFile } from "obsidian";
+import { PaneType, TFile } from "obsidian";
 import { SETTINGS_VERSION } from "version";
 
-// *****************************************************************************
-// TRANSLATIONS
-// 
-// Language codes used by Obsidian per:
-// https://github.com/obsidianmd/obsidian-translations?tab=readme-ov-file#existing-languages
-// *****************************************************************************
+import { t } from "I18n/Locales";
 
-import * as de from 'I18n/de.json';
-import * as en from 'I18n/en.json';
-import * as ja from 'I18n/ja.json';
-import * as uk from 'I18n/uk.json';
-import * as zh_CN from 'I18n/zh-CN.json';
-
-// CLI translations, merged into the same namespace below
-import * as cliDe from 'I18n/cli/de.json';
-import * as cliEn from 'I18n/cli/en.json';
-import * as cliJa from 'I18n/cli/ja.json';
-import * as cliUk from 'I18n/cli/uk.json';
-import * as cliZhCN from 'I18n/cli/zh-CN.json';
-
-// Gallery translations, merged into the same namespace below
-import * as galleryDe from 'I18n/gallery/de.json';
-import * as galleryEn from 'I18n/gallery/en.json';
-import * as galleryJa from 'I18n/gallery/ja.json';
-import * as galleryUk from 'I18n/gallery/uk.json';
-import * as galleryZhCN from 'I18n/gallery/zh-CN.json';
-
-// used to validate internal translation keys
-type DottedKeys<T> = {
-	[K in keyof T & string]: T[K] extends Record<string, unknown> ? `${K}.${DottedKeys<T[K]>}` : K;
-}[keyof T & string];
-
-export type TranslationKey = DottedKeys<typeof en> | DottedKeys<typeof galleryEn> | DottedKeys<typeof cliEn> | `plugin.${string}` | `setting.whats-new.${string}` | `gallery.${string}` | `cli.${string}`;
-
-// not every language file has a top-level `cli` object, so this reads it optionally
-const cliFor = (base: Record<string, unknown>, file: { cli: Record<string, unknown> }) => ({ ...((base.cli as Record<string, unknown> | undefined) ?? {}), ...file.cli });
-
-/* create a new i18next instance that will be garbage-collected once the plugin was unloaded */
-const Locales = i18next.createInstance({
-	lng: getLanguage(),
-	fallbackLng: 'en',
-    returnEmptyString: false, // treat empty strings as missing, so they fall back to EN
-	resources: {
-		de: { 'plugin-note-toolbar': { ...de, gallery: { ...de.gallery, ...galleryDe.gallery }, cli: cliFor(de, cliDe) } }, // German
-		en: { 'plugin-note-toolbar': { ...en, gallery: { ...en.gallery, ...galleryEn.gallery }, cli: cliFor(en, cliEn) } }, // English
-		ja: { 'plugin-note-toolbar': { ...ja, gallery: { ...ja.gallery, ...galleryJa.gallery }, cli: cliFor(ja, cliJa) } }, // Japanese
-		uk: { 'plugin-note-toolbar': { ...uk, gallery: { ...uk.gallery, ...galleryUk.gallery }, cli: cliFor(uk, cliUk) } }, // Ukrainian
-		zh: { 'plugin-note-toolbar': { ...zh_CN, gallery: { ...zh_CN.gallery, ...galleryZhCN.gallery }, cli: cliFor(zh_CN, cliZhCN) } } // Chinese Simplified
-	}
-});
-
-void Locales.init();
-
-export const t: (key: TranslationKey, ...args: unknown[]) => string = Locales.getFixedT(null, 'plugin-note-toolbar', null); // typed translation function; Obsidian's string-accepting function safely serves the narrower TranslationKey type
+// re-exported so existing importers keep working; new code imports from I18n/Locales
+export { t };
+export type { TranslationKey } from "I18n/Locales";
 
 // *****************************************************************************
 // CONSTANTS

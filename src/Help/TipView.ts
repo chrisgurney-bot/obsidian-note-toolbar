@@ -1,7 +1,7 @@
 import { renderGalleryItems } from "Gallery/GalleryView";
 import TipItems from "Help/tips.json";
 import NoteToolbarPlugin from "main";
-import { Component, ItemView, MarkdownRenderer, setIcon, setTooltip, ViewStateResult, WorkspaceLeaf } from "obsidian";
+import { Component, getLanguage, ItemView, MarkdownRenderer, setIcon, setTooltip, ViewStateResult, WorkspaceLeaf } from "obsidian";
 import { t, VIEW_TYPE_GALLERY, VIEW_TYPE_TIP } from "Settings/NoteToolbarSettings";
 import { getTip } from "./HelpContent";
 
@@ -34,7 +34,7 @@ export default class TipView extends ItemView {
         
         this.ntb.settingsUtils.addCloseToPhoneNav(this);
 
-        const language = (typeof i18next.language === 'string' && i18next.language.trim()) || 'en';
+        const language = getLanguage() || 'en';
         
         const contentDiv = this.contentEl.createDiv();
         contentDiv.addClass('note-toolbar-setting-help-view');
@@ -74,7 +74,7 @@ export default class TipView extends ItemView {
 
     getDisplayText(): string {
         const tip = TipItems.find(tip => tip.id.includes(this.state?.id));
-        const language = (typeof i18next.language === 'string' && i18next.language.trim()) || 'en';
+        const language = getLanguage() || 'en';
         const title = (tip as TipType)?.title?.[language];
         // on the initial call Tip is undefined, so we use a generic fallback
         return title ? t('plugin.note-toolbar') + ' • ' + title : t('setting.help.title');
@@ -219,7 +219,7 @@ const createLinearGradient = (name: LinearGradientType): string => {
  */
 export function renderTipItems(ntb: NoteToolbarPlugin, containerEl: HTMLDivElement, tipIds: string[]) {
 
-    const language = (typeof i18next.language === 'string' && i18next.language.trim()) || 'en';
+    const language = getLanguage() || 'en';
 
     const itemsEl = containerEl.createDiv();
     itemsEl.addClass('note-toolbar-card-items');

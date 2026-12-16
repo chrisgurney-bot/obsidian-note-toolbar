@@ -1,5 +1,5 @@
 import NoteToolbarPlugin from "main";
-import { CliData, CliHandler, getIcon, ItemView, normalizePath, PaneType, TFile } from "obsidian";
+import { CliData, CliHandler, getIcon, getLanguage, ItemView, normalizePath, PaneType, TFile } from "obsidian";
 import { ItemType, ScriptConfig, t, ToolbarItemSettings } from "Settings/NoteToolbarSettings";
 import ItemModal from "Settings/UI/Modals/ItemModal";
 import { importFromCallout } from "Utils/ImportExport";
@@ -20,7 +20,7 @@ export default class CliHandlers {
         private ntb: NoteToolbarPlugin,
         private cliDefinition: CliDefinition
     ) {
-        this.language = (typeof i18next.language === 'string' && i18next.language.trim()) || 'en';
+        this.language = getLanguage() || 'en';
         this.cliItemsHandler = new CliItemsHandler(ntb);
     }
 
