@@ -355,10 +355,13 @@ export default class ContextMenu {
 
 		const defaultPositions = [];
 		if (Platform.isPhone) {
-			defaultPositions.push({ type: PositionType.Top, title: t('setting.position.option-top'), icon: 'arrow-up-to-line' });
+			const hasNativeChrome = this.ntb.utils.hasNativeChrome();
+			// Top duplicates when the sidebar opens under the native interface
+			if (!hasNativeChrome) {
+				defaultPositions.push({ type: PositionType.Top, title: t('setting.position.option-top'), icon: 'arrow-up-to-line' });
+			}
 			// should not be able to set position to tab bar, if view header is hidden
 			const isViewHeaderHidden = this.ntb.settings.obsidianUiVisibility['view-header'] === false;
-			const hasNativeChrome = this.ntb.utils.hasNativeChrome();
 			if (!isViewHeaderHidden && !hasNativeChrome) {
 				defaultPositions.push({ type: PositionType.TabBar, title: t('setting.position.option-tabbar'), icon: 'panel-top' });
 			}

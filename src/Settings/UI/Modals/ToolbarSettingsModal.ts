@@ -418,9 +418,14 @@ export default class ToolbarSettingsModal extends Modal {
 				.addDropdown((dropdown) =>
 					dropdown
 						.addOptions(
-							POSITION_OPTIONS.mobile.reduce((acc, option) => {
-								return { ...acc, ...option };
-							}, {}))
+							POSITION_OPTIONS.mobile
+								// Top duplicates when the sidebar opens under the native interface
+								.filter(option => !(this.ntb.utils.hasNativeChrome()
+									&& PositionType.Top in option
+									&& initialMobilePosition !== PositionType.Top))
+								.reduce((acc, option) => {
+									return { ...acc, ...option };
+								}, {}))
 						.setValue(initialMobilePosition)
 						.onChange(async (val: string) => {
 							const posVal = val as PositionType;
