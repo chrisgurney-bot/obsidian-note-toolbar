@@ -1,6 +1,6 @@
 import galleryItems from "Gallery/gallery-items.json";
 import NoteToolbarPlugin from "main";
-import { getIcon, Notice, PaneType, Platform } from "obsidian";
+import { getIcon, Notice, PaneType, Platform, requireApiVersion } from "obsidian";
 import { DEFAULT_ITEM_VISIBILITY_SETTINGS, EMPTY_TOOLBAR, EMPTY_TOOLBAR_ID, ItemFocusType, ItemType, t, ToolbarItemSettings, ToolbarSettings } from "Settings/NoteToolbarSettings";
 import { confirmWithModal } from "Settings/UI/Modals/ConfirmModal";
 import MessageModal from "Settings/UI/Modals/MessageModal";
@@ -14,6 +14,7 @@ export type GalleryItemSettings = {
     excludeOn?: string | string[];
     focus?: ItemFocusType;
     icon: string;
+    minAppVersion?: string;
     plugin?: string | string[];
     script?: string;
     target?: PaneType | 'modal';
@@ -32,6 +33,26 @@ export default class GalleryManager {
     getItems(): ToolbarItemSettings[] {
         if (this.items.length === 0) this.loadItems();
         return this.items;
+    }
+
+    /**
+     * Returns the minimum Obsidian version a Gallery item needs, if set.
+     * @param id UUID of the item
+     * @returns version string or undefined
+     */
+    getMinAppVersion(id: string): string | undefined {
+        const item = (galleryItems as GalleryItemSettings[]).find((item) => item.id === id);
+        return item?.minAppVersion;
+    }
+
+    /**
+     * Returns the required Obsidian version if this version is too old for the item.
+     * @param id UUID of the item
+     * @returns version string or undefined if the item can be used
+     */
+    getRequiredObsidianVersion(id: string): string | undefined {
+        const minAppVersion = this.getMinAppVersion(id);
+        return (minAppVersion && !requireApiVersion(minAppVersion)) ? minAppVersion : undefined;
     }
 
     async addItemToToolbar(
@@ -85,6 +106,18 @@ export default class GalleryManager {
                 else await addItemToToolbar(EMPTY_TOOLBAR);
         }
 
+        // prompt: confirm if this item needs a newer Obsidian
+        const requiredVersion = this.getRequiredObsidianVersion(galleryItem.uuid);
+        if (requiredVersion) {
+            const proceedWithOlderObsidian = await confirmWithModal(this.ntb.app, {
+                title: t('setting.add-item.title-confirm', { itemName: galleryItem.tooltip }),
+                questionLabel: t('setting.add-item.label-confirm-obsidian-version', { version: requiredVersion }),
+                approveLabel: t('setting.button-proceed'),
+                denyLabel: t('setting.button-cancel')
+            });
+            if (!proceedWithOlderObsidian) return;
+        }
+
         // prompt: confirm with user if they would like to enable scripting
         const isScriptingEnabled = await this.ntb.settingsUtils.openScriptPrompt([galleryItem]);
         if (!isScriptingEnabled) return;
@@ -106,7 +139,8 @@ export default class GalleryManager {
                 // check if the item's command exists, before displaying toolbar modal
                 const command = this.ntb.app.commands.commands[galleryItem.linkAttr.commandId];
                 const commandPluginId = galleryItem.linkAttr.commandId.split(':')[0];
-                if (!command) {
+                // the version prompt above already covered a missing command
+                if (!command && !requiredVersion) {
                     // prompt the user if they'd still like to add it
                     // get plugin name if known, otherwise show command ID
                     const pluginName = t(`plugin.${commandPluginId}`, { defaultValue: '' });
@@ -150,6 +184,23 @@ export default class GalleryManager {
 	}
 
     async addItems(galleryItems: ToolbarItemSettings[], toolbarName: string): Promise<void> {
+
+        // prompt: confirm if any items need a newer Obsidian
+        const gatedItems = galleryItems
+            .map((item) => ({ item, version: this.getRequiredObsidianVersion(item.uuid) }))
+            .filter(({ version }) => version);
+        if (gatedItems.length) {
+            const itemList = gatedItems
+                .map(({ item, version }) => `- ${item.tooltip} (Obsidian ${version})`)
+                .join('\n');
+            const proceedWithOlderObsidian = await confirmWithModal(this.ntb.app, {
+                title: t('gallery.title-confirm-add-as-toolbar', { toolbar: toolbarName }),
+                questionLabel: t('gallery.label-confirm-obsidian-items', { items: itemList }),
+                approveLabel: t('setting.button-proceed'),
+                denyLabel: t('setting.button-cancel')
+            });
+            if (!proceedWithOlderObsidian) return;
+        }
 
         // additional items warning
         if (galleryItems.find((item) => item.linkAttr.type === ItemType.Additional)) {

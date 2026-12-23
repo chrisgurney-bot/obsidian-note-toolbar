@@ -854,6 +854,7 @@
     "commandId": "editor:toggle-yellow-highlight",
     "focus": "editor",
     "icon": "highlighter",
+    "minAppVersion": "1.14.0",
     "type": "command"
   },
   {

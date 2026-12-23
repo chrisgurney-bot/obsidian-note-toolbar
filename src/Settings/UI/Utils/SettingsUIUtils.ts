@@ -880,8 +880,16 @@ export default class SettingsUIUtils {
 			itemDescEl.addClass('note-toolbar-item-suggester-note');
 			itemDescEl.setText(item.description);
 
+			// show the Obsidian version required, for Gallery items that need a newer one
+			const requiredVersion = item.inGallery ? this.ntb.gallery.getRequiredObsidianVersion(item.uuid) : undefined;
+			if (requiredVersion) {
+				const versionDescEl = el.createDiv();
+				versionDescEl.addClass('note-toolbar-item-suggester-note');
+				setIcon(versionDescEl.createSpan(), 'info');
+				versionDescEl.createSpan().setText(t('gallery.label-requires-obsidian', { version: requiredVersion }));
+			}
 			// show the plugin(s) supported, or the command ID used, for Gallery and plugin items
-			if ((item.inGallery || item.linkAttr.type === ItemType.Plugin) && [ItemType.Command, ItemType.Dataview, ItemType.JsEngine, ItemType.Plugin, ItemType.Templater].includes(item.linkAttr.type)) {
+			else if ((item.inGallery || item.linkAttr.type === ItemType.Plugin) && [ItemType.Command, ItemType.Dataview, ItemType.JsEngine, ItemType.Plugin, ItemType.Templater].includes(item.linkAttr.type)) {
 				const itemPluginText = this.getPluginNames(item);
 				if (itemPluginText) {
 					const pluginDescEl = el.createDiv();

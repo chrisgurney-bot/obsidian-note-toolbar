@@ -15,7 +15,7 @@ Obsidian's built-in editor toolbar.
 | Toggle italic | Apply or remove italic formatting. |
 | Toggle strikethrough | Apply or remove strikethrough formatting. |
 | Toggle highlight | Apply or remove text highlighting. |
-| Color highlight | Apply or remove color text highlighting. |
+| Color highlight | Apply or remove color text highlighting. *Requires Obsidian 1.14.0 or later* |
 | Toggle code | Apply or remove inline code formatting. |
 | Toggle blockquote | Apply or remove blockquote formatting. |
 | Insert Markdown link | Insert a Markdown link. |

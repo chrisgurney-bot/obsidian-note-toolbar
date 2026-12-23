@@ -231,11 +231,19 @@ export function renderGalleryItems(ntb: NoteToolbarPlugin, containerEl: HTMLDivE
 				itemEl.createDiv('note-toolbar-card-item-description').setText(galleryItem.description);
 			}
 
-			const pluginNames = ntb.settingsUtils.getPluginNames(galleryItem);
-			if (pluginNames) {
-				const pluginEl = itemEl.createDiv('note-toolbar-card-item-plugins');
-				setIcon(pluginEl.createSpan(), 'puzzle');
-				pluginEl.createDiv().setText(pluginNames);
+			const requiredVersion = ntb.gallery.getRequiredObsidianVersion(galleryItem.uuid);
+			if (requiredVersion) {
+				const versionEl = itemEl.createDiv('note-toolbar-card-item-plugins');
+				setIcon(versionEl.createSpan(), 'info');
+				versionEl.createDiv().setText(t('gallery.label-requires-obsidian', { version: requiredVersion }));
+			}
+			else {
+				const pluginNames = ntb.settingsUtils.getPluginNames(galleryItem);
+				if (pluginNames) {
+					const pluginEl = itemEl.createDiv('note-toolbar-card-item-plugins');
+					setIcon(pluginEl.createSpan(), 'puzzle');
+					pluginEl.createDiv().setText(pluginNames);
+				}
 			}
 
 			const iconEl = itemEl.createDiv('note-toolbar-card-item-icon');

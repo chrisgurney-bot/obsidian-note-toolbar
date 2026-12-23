@@ -238,6 +238,8 @@ export default class CliHandlers {
                 item = this.ntb.gallery.getItemById(galleryItemId);
                 if (!item) { cliResult += color(t('cli.error-invalid-item', { item: id }), 'red') + '\n'; continue; }
                 if (item.linkAttr.type === ItemType.Additional) { cliResult += color(t('cli.error-cannot-add-additional-item', { item: item.tooltip }), 'red') + '\n'; continue; }
+                const requiredVersion = this.ntb.gallery.getRequiredObsidianVersion(item.uuid);
+                if (requiredVersion) { cliResult += color(t('cli.error-requires-obsidian', { item: item.tooltip, version: requiredVersion }), 'red') + '\n'; continue; }
                 const [newItem] = await this.ntb.gallery.addItemToToolbar(toolbar, item, itemPosition);
                 if (newItem && itemPosition !== undefined) itemPosition++;
             }
@@ -265,7 +267,11 @@ export default class CliHandlers {
         const galleryItems = this.ntb.gallery.getItems();
         const widths = galleryItems.map(item => item.tooltip.length);
         const maxWidth = Math.max(...widths);
-        return galleryItems.map(item => item.tooltip.padEnd(maxWidth) + '\t' + color(`gallery:${item.uuid}`, 'black')).join('\n');
+        return galleryItems.map(item => {
+            const requiredVersion = this.ntb.gallery.getRequiredObsidianVersion(item.uuid);
+            const versionNote = requiredVersion ? '\t' + t('gallery.label-requires-obsidian', { version: requiredVersion }) : '';
+            return item.tooltip.padEnd(maxWidth) + '\t' + color(`gallery:${item.uuid}`, 'black') + versionNote;
+        }).join('\n');
     }
 
     handleHelp(): string {

@@ -42,7 +42,7 @@ export function galleryDocs(itemsFile, galleryFile, galleryLangFile, outputFile)
             const exclusionNote = getExclusionNote(item);
             description += exclusionNote ? ` *${exclusionNote}*` : '';
             
-            description += item.since ? ` *Since ${item.since}*` : '';
+            description += item.minAppVersion ? ` *Requires Obsidian ${item.minAppVersion} or later*` : '';
 
             let line = `| ${galleryLang.item[item.id].tooltip} | ${description} |`;
             markdown += line + '\n';
