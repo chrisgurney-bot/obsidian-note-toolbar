@@ -16,6 +16,10 @@
         "name": "",
         "description": ""
       },
+      "bases": {
+        "name": "",
+        "description": ""
+      },
       "editing": {
         "name": "",
         "description": ""
@@ -107,6 +111,30 @@
         "tooltip": ""
       },
       "attach-file": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-add-item": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-add-view": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-change-view": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-copy-table": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-insert": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-new": {
         "description": "",
         "tooltip": ""
       },

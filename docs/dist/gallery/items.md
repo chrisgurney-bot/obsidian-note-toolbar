@@ -49,6 +49,19 @@ Quickly navigate between daily notes. Requires the _Daily Notes_ core plugin.
 | Today's daily note | Go to today's daily note. |
 | Next daily note | Go to the next daily note. |
 
+## Bases
+
+Create and work with bases. Requires the _Bases_ core plugin.
+
+| Item | Description |
+| --- | --- |
+| New base | Create a new base. |
+| Insert base | Insert a base into the current note. |
+| Add item | Add a new item to the current base. |
+| Add view | Add a view to the current base. |
+| Change view | Change the view of the current base. |
+| Copy table | Copy the current base table to the clipboard. |
+
 ## Editing
 
 Adjust the order and arrangement of content.

@@ -16,6 +16,10 @@
         "name": "デイリーノート",
         "description": "デイリーノート間をすばやく移動します。コアプラグイン「Daily Notes」が必要です。"
       },
+      "bases": {
+        "name": "",
+        "description": ""
+      },
       "editing": {
         "name": "編集",
         "description": "内容の順序や配置を調整します。"
@@ -109,6 +113,30 @@
       "attach-file": {
         "description": "ファイルを添付します。",
         "tooltip": "添付ファイルを挿入"
+      },
+      "bases-add-item": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-add-view": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-change-view": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-copy-table": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-insert": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-new": {
+        "description": "",
+        "tooltip": ""
       },
       "bookmarks-open": {
         "description": "ブックマークのサイドバーを開きます。",

@@ -325,6 +325,7 @@
     "tooltip-dismiss": "关闭"
   },
   "plugin": {
+    "bases": "",
     "canvas": "Canvas 画布",
     "daily-notes": "Daily Notes",
     "dataview": "Dataview",

@@ -325,6 +325,7 @@
     "tooltip-dismiss": "Відхилити"
   },
   "plugin": {
+    "bases": "",
     "canvas": "Полотна",
     "daily-notes": "Щоденні нотатки",
     "dataview": "Dataview",

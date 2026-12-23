@@ -16,6 +16,10 @@
         "name": "Daily Notes",
         "description": "Quickly navigate between daily notes. Requires the _Daily Notes_ core plugin."
       },
+      "bases": {
+        "name": "Bases",
+        "description": "Create and work with bases. Requires the _Bases_ core plugin."
+      },
       "editing": {
         "name": "Editing",
         "description": "Adjust the order and arrangement of content."
@@ -109,6 +113,30 @@
       "attach-file": {
         "description": "Insert a file attachment.",
         "tooltip": "Insert attachment"
+      },
+      "bases-add-item": {
+        "description": "Add a new item to the current base.",
+        "tooltip": "Add item"
+      },
+      "bases-add-view": {
+        "description": "Add a view to the current base.",
+        "tooltip": "Add view"
+      },
+      "bases-change-view": {
+        "description": "Change the view of the current base.",
+        "tooltip": "Change view"
+      },
+      "bases-copy-table": {
+        "description": "Copy the current base table to the clipboard.",
+        "tooltip": "Copy table"
+      },
+      "bases-insert": {
+        "description": "Insert a base into the current note.",
+        "tooltip": "Insert base"
+      },
+      "bases-new": {
+        "description": "Create a new base.",
+        "tooltip": "New base"
       },
       "bookmarks-open": {
         "description": "Opens the bookmarks sidebar.",

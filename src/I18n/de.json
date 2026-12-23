@@ -325,6 +325,7 @@
     "tooltip-dismiss": ""
   },
   "plugin": {
+    "bases": "",
     "canvas": "Canvas",
     "daily-notes": "Daily Notes",
     "dataview": "Dataview",

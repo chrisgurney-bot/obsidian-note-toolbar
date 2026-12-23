@@ -16,6 +16,10 @@
         "name": "Щоденні нотатки",
         "description": "Швидко переміщуйтесь між щоденними нотатками. Потрібен вбудований додаток _Щоденні нотатки_."
       },
+      "bases": {
+        "name": "",
+        "description": ""
+      },
       "editing": {
         "name": "Редактор",
         "description": "Працюйте швидше з текстовим редактором."
@@ -109,6 +113,30 @@
       "attach-file": {
         "description": "Виберіть файл для вставки.",
         "tooltip": "Вкладення"
+      },
+      "bases-add-item": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-add-view": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-change-view": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-copy-table": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-insert": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-new": {
+        "description": "",
+        "tooltip": ""
       },
       "bookmarks-open": {
         "description": "Відкрийте бічну панель закладок.",

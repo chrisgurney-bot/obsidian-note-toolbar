@@ -48,6 +48,17 @@
       ]
     },
     {
+      "id": "bases",
+      "itemIds": [
+        "bases-new",
+        "bases-insert",
+        "bases-add-item",
+        "bases-add-view",
+        "bases-change-view",
+        "bases-copy-table"
+      ]
+    },
+    {
       "id": "editing",
       "itemIds": [
         "swap-line-up",

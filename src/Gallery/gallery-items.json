@@ -21,6 +21,43 @@
     "type": "command"
   },
   {
+    "id": "bases-add-item",
+    "commandId": "bases:add-item",
+    "icon": "plus",
+    "type": "command"
+  },
+  {
+    "id": "bases-add-view",
+    "commandId": "bases:add-view",
+    "icon": "layout-template",
+    "type": "command"
+  },
+  {
+    "id": "bases-change-view",
+    "commandId": "bases:change-view",
+    "icon": "layout-grid",
+    "type": "command"
+  },
+  {
+    "id": "bases-copy-table",
+    "commandId": "bases:copy-table",
+    "icon": "clipboard-copy",
+    "type": "command"
+  },
+  {
+    "id": "bases-insert",
+    "commandId": "bases:insert",
+    "focus": "editor",
+    "icon": "table",
+    "type": "command"
+  },
+  {
+    "id": "bases-new",
+    "commandId": "bases:new-file",
+    "icon": "file-plus-2",
+    "type": "command"
+  },
+  {
     "id": "bookmarks-open",
     "commandId": "bookmarks:open",
     "icon": "bookmark",

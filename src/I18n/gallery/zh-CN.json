@@ -16,6 +16,10 @@
         "name": "Daily Notes 每日笔记",
         "description": "快速在每日笔记之间导航。需要启用 _日记_ 核心插件。"
       },
+      "bases": {
+        "name": "",
+        "description": ""
+      },
       "editing": {
         "name": "编辑",
         "description": "调整内容的顺序和格式。"
@@ -109,6 +113,30 @@
       "attach-file": {
         "description": "插入附件文件。",
         "tooltip": "插入附件"
+      },
+      "bases-add-item": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-add-view": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-change-view": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-copy-table": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-insert": {
+        "description": "",
+        "tooltip": ""
+      },
+      "bases-new": {
+        "description": "",
+        "tooltip": ""
       },
       "bookmarks-open": {
         "description": "打开书签侧边栏。",

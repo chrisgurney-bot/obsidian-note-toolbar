@@ -325,6 +325,7 @@
     "tooltip-dismiss": ""
   },
   "plugin": {
+    "bases": "",
     "canvas": "キャンバス",
     "daily-notes": "デイリー ノート",
     "dataview": "Dataview",
