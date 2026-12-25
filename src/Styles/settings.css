@@ -1633,6 +1633,22 @@ input[type="text"].note-toolbar-setting-error,
     font-size: var(--font-ui-small);
 }
 
+.is-mobile .note-toolbar-gallery-prompt {
+    & .modal-title, & .modal-content {
+        text-align: center;
+    }
+    & .note-toolbar-setting-confirm-dialog-buttons button {
+        flex: 1;
+    }
+    & .note-toolbar-setting-link-text {
+        display: none;
+    }
+    & .note-toolbar-setting-link-button {
+        flex: 1;
+        justify-content: center;
+    }
+}
+
 .note-toolbar-setting-modal-container {
     & .setting-item-heading {
         padding-left: 0;
