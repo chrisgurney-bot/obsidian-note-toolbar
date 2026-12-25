@@ -1666,6 +1666,13 @@ input[type="text"].note-toolbar-setting-error,
             }
         }
     }
+    /* no form outlines in the Edit item and Styles modals */
+    .is-mobile &.note-toolbar-setting-item-modal, .is-mobile &.note-toolbar-setting-style-modal {
+        & .setting-group, & .setting-group .setting-items,
+        & .note-toolbar-setting-item-link-advanced .setting-group {
+            border: none;
+        }
+    }
     &.note-toolbar-copy-text-dialog, &.note-toolbar-share-dialog {
         & .setting-item:first-of-type {
             align-items: flex-start;
