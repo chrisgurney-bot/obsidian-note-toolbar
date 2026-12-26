@@ -468,7 +468,8 @@
     & .note-toolbar-setting-contexts-container,
     & .note-toolbar-setting-items-container,
     & .note-toolbar-setting-navbar-container,
-    & .note-toolbar-setting-rules-container {
+    & .note-toolbar-setting-rules-container,
+    & .note-toolbar-setting-styles-container {
         padding-top: 0.75em;
         & .setting-item-heading {
             flex-direction: row;
@@ -550,7 +551,8 @@
     & .note-toolbar-setting-app-toolbars-container,
     & .note-toolbar-setting-callout-container,
     & .note-toolbar-setting-contexts-container,
-    & .note-toolbar-setting-navbar-container {
+    & .note-toolbar-setting-navbar-container,
+    & .note-toolbar-setting-styles-container {
         &[data-active="true"] {
             margin-bottom: 0.75em;
         }
