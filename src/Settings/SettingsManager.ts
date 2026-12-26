@@ -1,6 +1,6 @@
 import { COMMAND_PREFIX_ITEM, COMMAND_PREFIX_TBAR, DEFAULT_ITEM_SETTINGS, DEFAULT_SETTINGS, ItemType, LocalVar, NONE_TOOLBAR, NONE_TOOLBAR_ID, NoteToolbarSettings, PositionType, t, ToolbarItemSettings, ToolbarSettings } from "Settings/NoteToolbarSettings";
 import { confirmWithModal } from "Settings/UI/Modals/ConfirmModal";
-import { getDefaultItemIcon, getUUID, isUuid } from "Utils/Utils";
+import { getDefaultItemIcon, getNewToolbarDefaultStyles, getUUID, isUuid } from "Utils/Utils";
 import NoteToolbarPlugin from "main";
 import { normalizePath, Notice, Platform } from "obsidian";
 import { PLUGIN_VERSION, SETTINGS_VERSION } from "version";
@@ -321,7 +321,7 @@ export default class SettingsManager {
 			commandPosition: PositionType.Floating,
 			customClasses: "",
 			defaultItem: null,
-			defaultStyles: ["border", "even", "sticky"],
+			defaultStyles: getNewToolbarDefaultStyles(),
 			description: description ?? '',
 			hasCommand: false,
 			icon: icon ?? '',

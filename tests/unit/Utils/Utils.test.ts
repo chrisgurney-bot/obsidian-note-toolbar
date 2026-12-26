@@ -18,6 +18,7 @@ import {
 	getCommandIcon,
 	getDefaultItemIcon,
 	getLinkUiTarget,
+	getNewToolbarDefaultStyles,
 	getUUID,
 	getViewId,
 	hasStyle,
@@ -44,6 +45,7 @@ beforeEach(() => {
 	Platform.isWin = false;
 	Platform.isLinux = true;
 	Platform.isMacOS = false;
+	Platform.isIosApp = false;
 });
 
 describe('getUUID / isUuid', () => {
@@ -272,6 +274,22 @@ describe('importArgs', () => {
 			errorSpy.mockRestore();
 		}
 	});
+});
+
+describe('getNewToolbarDefaultStyles', () => {
+
+	it('uses glass instead of border on macOS and iOS', () => {
+		Platform.isMacOS = true;
+		expect(getNewToolbarDefaultStyles()).toEqual(['glass', 'even', 'sticky']);
+		Platform.isMacOS = false;
+		Platform.isIosApp = true;
+		expect(getNewToolbarDefaultStyles()).toEqual(['glass', 'even', 'sticky']);
+	});
+
+	it('keeps border on other platforms', () => {
+		expect(getNewToolbarDefaultStyles()).toEqual(['border', 'even', 'sticky']);
+	});
+
 });
 
 describe('getDefaultItemIcon', () => {
