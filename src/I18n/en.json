@@ -918,7 +918,8 @@
       "option-new": "Create a new toolbar...",
       "option-none": "No toolbar",
       "placeholder": "Search for a toolbar...",
-      "placeholder-add": "Add item to which toolbar?"
+      "placeholder-add": "Add item to which toolbar?",
+      "placeholder-swap": "Swap toolbar to..."
     },
     "toolbars": {
       "button-duplicate-tbar-tooltip": "Duplicate",
