@@ -6,7 +6,9 @@
 
 **[English](/README.md) | [中文文档](https://github.com/chrisgurney/obsidian-note-toolbar/blob/master/README-ZH.md) | [日本語](https://github.com/chrisgurney/obsidian-note-toolbar/blob/master/README-JA.md)**
 
-The [Note Toolbar plugin](https://obsidian.md/plugins?id=note-toolbar) for [Obsidian](https://obsidian.md) lets you create context-aware toolbars for your notes, which can include commands, file and folder links, websites/URIs, menus, and scripts (Dataview, Templater, and JavaScript).
+The [Note Toolbar plugin](https://obsidian.md/plugins?id=note-toolbar) for [Obsidian](https://obsidian.md) lets you create context-aware toolbars for your notes. Different toolbars can show based on the note, folder, or properties, with items that link to commands, files and folders, websites/URIs, menus, and scripts (Dataview, Templater, and JavaScript). Toolbars can show inside your notes, or anywhere else in Obsidian, on desktop and mobile.
+
+Just want your favourite commands in Obsidian's bottom bar or editor toolbar? Obsidian's built-in customization covers that. Note Toolbar is for actions that change with the note. [See what makes Note Toolbar different](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/What-makes-Note-Toolbar-different-from-other-plugins%3F).
 
 > What's new? See the [Release Notes](https://github.com/chrisgurney/obsidian-note-toolbar/releases)
 > 
@@ -25,17 +27,17 @@ The [Note Toolbar plugin](https://obsidian.md/plugins?id=note-toolbar) for [Obsi
 
 ## Screenshots
 
-*Toolbars can stick to the top on scroll:*
+*A Daily Notes toolbar below the Properties section. Toolbars can stick to the top on scroll:*
 
-<img width="600" src="./docs/images/note_toolbar_demo.gif" title="Toolbars can stick to the top on scroll"/>
+<img width="600" src="./docs/images/note_toolbar_demo.gif" title="A Daily Notes toolbar below the Properties section, sticking to the top on scroll"/>
 
-*Have a toolbar appear when text is selected:*
+*Place toolbars anywhere within your notes with callouts:*
 
-<img width="600" src="./docs/images/demo_text_toolbar.gif" title="Have a toolbar appear when text is selected"/>
+<img width="600" src="./docs/images/callout_examples_nomarkup.png" title="Toolbars placed within notes with callouts"/>
 
-*More options on mobile:*
+*Open the current note's toolbar from the tab bar:*
 
-<img width="800" src="./docs/images/mobile_options.png" title="Mobile options for accessing the toolbar"/>
+<img width="600" src="./docs/images/demo_pos_tabbar.png" title="Open the current note's toolbar from the tab bar"/>
 
 ## Disclosures
 
@@ -73,10 +75,19 @@ Note that all Gallery item scripts can be inspected (and modified) after adding 
 
 _🏆 Runner up in the Obsidian Gems of the Year 2024: New plugins category._
 
+- [Define where and how toolbars are displayed](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Defining-where-to-show-toolbars): Based on flexible rules, using file names, paths, properties, and more, so different notes can show different toolbars.
 - [Create toolbars](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Creating-toolbars) with items that link to commands, files/folders, URIs/URLs, menus, and [scripts](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Executing-scripts) (Dataview, JS Engine, Templater, and built-in support for JavaScript).
   - Built-in [Gallery of 130+ items](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Gallery) that can be added to your toolbars in just a couple clicks/taps.
-- [Define where and how toolbars are displayed](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Defining-where-to-show-toolbars): Based on flexible rules, using file names, paths, properties, and more.
-  - [Position each toolbar](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Positioning-toolbars) below the Properties section, at the top or bottom of notes, in the tab bar, or as a floating button.
+- [Note Toolbar Callouts](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Note-Toolbar-Callouts) let you create and place toolbars anywhere within your notes.
+- Use [variables](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Variables) or script expressions to sub in the note's title or properties and more into toolbar item labels, tooltips, and URIs.
+- Add [commands](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Commands) to open any toolbar, or to execute any item. Built-in commands _completely_ hide note properties, search the current note's actions with [Quick Tools](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Quick-Tools), get command URIs, and more.
+  - Add a Note Toolbar command to Obsidian's ribbon, bottom bar, or editor toolbar to open the actions for the current note.
+- [Note Toolbar URIs](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Note-Toolbar-URIs) let you execute commands, focus on folders, open menus (within Note Toolbar Callouts), and open toolbar settings, from mostly anywhere within your notes.
+- [Share toolbars](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Sharing-toolbars) with other users with a link, or [as callouts](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Creating-callouts-from-toolbars).
+- The [Note Toolbar CLI](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Note-Toolbar-CLI) provides command-line access to create Note Toolbar toolbars and items, using Obsidian's CLI.
+- The [Note Toolbar API](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Note-Toolbar-API) provides toolbar access, and the ability to show UI (suggesters, prompts, menus, and modals). The latter enables Dataview JS, JS Engine, or Templater scripts to ask for information, or to show helpful text.
+- [Agent Skills](./skills/README.md) for AI coding agents, covering the Note Toolbar API, CLI, callouts, variables, and Gallery.
+- [Position each toolbar](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Positioning-toolbars) below the Properties section, at the top or bottom of notes, in the tab bar, or as a floating button.
   - [Show a toolbar when text is selected.](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Toolbars-within-the-app#Selected-text)
   - Access the toolbar from [the ribbon](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Ribbon), and from [navigation bars](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Navigation-bars) (on mobile).
   - Add a toolbar to the _New tab_ view, or [completely replace the New tab view](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Toolbars-within-the-app#New-tab-view) as a launchpad for your vault.
@@ -85,17 +96,10 @@ _🏆 Runner up in the Obsidian Gems of the Year 2024: New plugins category._
   - Show items based on current platform, or editing mode.
   - Choose whether the icon, label, or both are displayed.
   - Set optional tooltips for each item.
+- [Keyboard controls](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Accessibility) available via the _Note Toolbar: Focus_ command
 - [Style toolbars](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Styling-toolbars) by adding borders, sticking to the top of your note on scroll, auto-hiding, choosing whether or not the toolbar should wrap (on mobile), making items look like buttons or act like tabs, and aligning items (left, right, centered, evenly spaced).
   - Change or override toolbar styles on mobile (i.e, phone and tablet).
   - Or use the [Style Settings plugin](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Style-Settings-plugin-support) for even more options (colors, positioning, sizing, etc.).
-- [Note Toolbar Callouts](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Note-Toolbar-Callouts) let you create and place toolbars anywhere within your notes.
-- Add [commands](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Commands) to open any toolbar, or to execute any item. Built-in commands _completely_ hide note properties, quickly access toolbars with [Quick Tools](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Quick-Tools), get command URIs, and more.
-- Use [variables](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Variables) or script expressions to sub in the note's title or properties and more into toolbar item labels, tooltips, and URIs.
-- [Note Toolbar URIs](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Note-Toolbar-URIs) let you execute commands, focus on folders, open menus (within Note Toolbar Callouts), and open toolbar settings, from mostly anywhere within your notes.
-- [Keyboard controls](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Accessibility) available via the _Note Toolbar: Focus_ command
-- [Share toolbars](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Sharing-toolbars) with other users with a link, or [as callouts](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Creating-callouts-from-toolbars).
-- The [Note Toolbar CLI](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Note-Toolbar-CLI) provides command-line access to create Note Toolbar toolbars and items, using Obsidian's CLI.
-- The [Note Toolbar API](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Note-Toolbar-API) provides toolbar access, and the ability to show UI (suggesters, prompts, menus, and modals). The latter enables Dataview JS, JS Engine, or Templater scripts to ask for information, or to show helpful text.
 
 ## Translations 🌐
 
@@ -157,11 +161,11 @@ Once enabled, open Note Toolbar's settings:
 4. Exit settings, and _open a note_.
 5. Add a `notetoolbar` property. Set it to the name of your toolbar.
 
-If you want your toolbar to show _without_ using a property, try mapping a folder (like wherever your Daily Notes are stored) to your new toolbar.
+If you want your toolbar to show _without_ using a property, add a rule to show it for a folder (like wherever your Daily Notes are stored).
 
 ## Example
 
-![Example Daily Notes toolbar including Daily Notes navigation, and multiple command shortcuts](./docs/images/example_toolbar_daily_notes.png)
+![Example Daily Notes toolbar including Daily Notes navigation, and actions for the current note](./docs/images/example_toolbar_daily_notes.png)
 
 📖 [See the User Guide](https://github.com/chrisgurney/obsidian-note-toolbar/wiki) for detailed instructions, and tips, and [the discussions](https://github.com/chrisgurney/obsidian-note-toolbar/discussions/categories/show-and-tell) for examples.
 
