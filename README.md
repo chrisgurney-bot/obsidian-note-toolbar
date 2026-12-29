@@ -101,6 +101,17 @@ _🏆 Runner up in the Obsidian Gems of the Year 2024: New plugins category._
   - Change or override toolbar styles on mobile (i.e, phone and tablet).
   - Or use the [Style Settings plugin](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Style-Settings-plugin-support) for even more options (colors, positioning, sizing, etc.).
 
+## See what makes Note Toolbar different
+
+Obsidian lets you customize its bottom bar and editor toolbar with your favourite commands. Note Toolbar is for actions that change with the note:
+
+- Show different toolbars for different notes, based on file names, paths, properties, and more.
+- Place toolbars inside your notes with callouts, below the Properties section, or anywhere else in Obsidian.
+- Link to files, folders, websites/URIs, menus, and scripts, not just commands. Use variables to sub in the note's title or properties.
+- Add a Note Toolbar command to Obsidian's ribbon, bottom bar, or editor toolbar to open the actions for the current note.
+
+[See what makes Note Toolbar different from other plugins](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/What-makes-Note-Toolbar-different-from-other-plugins%3F) in the User Guide.
+
 ## Translations 🌐
 
 Note Toolbar's UI, and Style Settings options, are also available in:
