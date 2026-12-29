@@ -103,11 +103,11 @@ _🏆 Runner up in the Obsidian Gems of the Year 2024: New plugins category._
 
 ## See what makes Note Toolbar different
 
-Obsidian lets you customize its bottom bar and editor toolbar with your favourite commands. Note Toolbar is for actions that change with the note:
+Obsidian lets you customize its bottom bar and editor toolbar with your favourite commands. Those toolbars are the same in every note, and they only run commands. Note Toolbar is for actions that change with the note:
 
-- Show different toolbars for different notes, based on file names, paths, properties, and more.
-- Place toolbars inside your notes with callouts, below the Properties section, or anywhere else in Obsidian.
-- Link to files, folders, websites/URIs, menus, and scripts, not just commands. Use variables to sub in the note's title or properties.
+- Show different toolbars for different notes, based on file names, paths, properties, and more. A Daily Note, a project note, and a meeting note can each have their own actions.
+- Link to files, folders, websites/URIs, menus, and scripts, not just commands. Use variables to sub in the note's title or properties, so items can change with the note too.
+- Place toolbars inside your notes with callouts, below the Properties section, or anywhere else in Obsidian, on desktop and mobile.
 - Add a Note Toolbar command to Obsidian's ribbon, bottom bar, or editor toolbar to open the actions for the current note.
 
 [See what makes Note Toolbar different from other plugins](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/What-makes-Note-Toolbar-different-from-other-plugins%3F) in the User Guide.
