@@ -4,7 +4,9 @@
 
 **[English](./README.md) | [中文文档](./README-ZH.md) | [日本語](./README-JA.md)**
 
-[Note Toolbar plugin](https://obsidian.md/plugins?id=note-toolbar) for [Obsidian](https://obsidian.md) を使用すると、ノートごとに最適なツールバーを作成できます。ツールバーには、コマンド、ファイルやフォルダへのリンク、ウェブサイト（URI）、メニュー、さらにはスクリプト（Dataview、Templater、JavaScript）を自由に配置することが可能です。
+[Obsidian](https://obsidian.md) 用の [Note Toolbar プラグイン](https://obsidian.md/plugins?id=note-toolbar)を使うと、ノートに合わせたツールバーを作成できます。ノート、フォルダ、プロパティに応じて異なるツールバーを表示でき、項目にはコマンド、ファイルやフォルダ、ウェブサイト/URI、メニュー、スクリプト（Dataview、Templater、JavaScript）をリンクできます。ツールバーはノートの中や Obsidian の各所に、デスクトップでもモバイルでも表示できます。
+
+よく使うコマンドを Obsidian の下部バーやエディタツールバーに置きたいだけですか？それなら Obsidian の組み込みカスタマイズで十分です。Note Toolbar は、ノートによって変わる操作のためのものです。[Note Toolbar の違いを見る](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/What-makes-Note-Toolbar-different-from-other-plugins%3F)。
 
 > 更新情報？ [リリースノート](https://github.com/chrisgurney/obsidian-note-toolbar/releases)をご覧ください
 > 
@@ -15,6 +17,7 @@
 **目次:**
 
 - [機能](#機能)
+- [なぜ Note Toolbar なのか](#note-toolbar-の違い)
 - [インストール](#インストール)
 - [はじめに](#はじめに-)
 - [ギャラリー](#ギャラリー)
@@ -22,24 +25,28 @@
 
 # スクリーンショット
 
-*スクロール時にツールバーを上部に固定できます:*
+*プロパティ欄の下にあるデイリーノート用ツールバー。スクロール時に上部に固定できます:*
 
-<img width="600" src="./docs/images/note_toolbar_demo.gif" title="スクロール時にツールバーを上部に固定"/>
+<img width="600" src="./docs/images/note_toolbar_demo.gif" title="プロパティ欄の下にあるデイリーノート用ツールバー。スクロール時に上部に固定"/>
 
 *テキスト選択時にツールバーを表示:*
 
 <img width="600" src="./docs/images/demo_text_toolbar.gif" title="テキスト選択時にツールバーを表示"/>
 
-*モバイルでのオプション:*
+*コールアウトを使って、ノート内の好きな場所にツールバーを配置:*
 
-<img width="800" src="./docs/images/mobile_options.png" title="ツールバーにアクセスするためのモバイルオプション"/>
+<img width="600" src="./docs/images/callout_examples_nomarkup.png" title="コールアウトを使ってノート内に配置したツールバー"/>
+
+*タブバーから現在のノートのツールバーを開く:*
+
+<img width="600" src="./docs/images/demo_pos_tabbar.png" title="タブバーから現在のノートのツールバーを開く"/>
 
 # 機能
 
 _🏆 2024年 Obsidian Gems of the Year（新規プラグイン部門） ランナーアップ_
 
 - [ツールバーの作成](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Creating-toolbars): コマンド、ファイル/フォルダ、URI/URL、メニュー、[scripts](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Executing-scripts)（Dataview、JS Engine、Templater、組み込みのJavaScript）などへのリンクを持つアイテムでツールバーを作成できます。
-  - 内蔵の[ギャラリー（100個以上のアイテム）](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Gallery)から、数回のクリックで項目をツールバーに追加できます。
+  - 内蔵の[ギャラリー（130個以上のアイテム）](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Gallery)から、数回のクリックで項目をツールバーに追加できます。
 - [ツールバーの見えかたを定義](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Defining-where-to-show-toolbars): フォルダやユーザー定義のプロパティに基づいて、ツールバーをどこにどのように表示するかを定義できます。
   - [各ツールバーの位置](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Positioning-toolbars)を、プロパティ欄の下、ノートの上部や下部、タブバー、フローティングボタンなどから選べます。
   - [テキスト選択時に表示されるツールバーを設定](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Toolbars-within-the-app#Selected-text)できます。
@@ -61,6 +68,17 @@ _🏆 2024年 Obsidian Gems of the Year（新規プラグイン部門） ラン�
 - [キーボード操作](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Accessibility)（_Note Toolbar: Focus_ コマンド）でのアクセシビリティをサポートします。
 - ツールバーを右クリックして他のツールバーと入れ替えたり、位置・スタイルの変更や設定へのクイックアクセスができます。
 - [Note Toolbar API](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Note-Toolbar-API)により、ツールバーの操作やサジェスター／プロンプト／メニュー／モーダルなどのUI表示が可能です。これにより Dataview JS、JS Engine、Templater のスクリプトがユーザー入力を求めたり情報を表示したりできます。
+
+# Note Toolbar の違い
+
+スマートフォンでは、Obsidian の下部バーとエディタツールバーをよく使うコマンドでカスタマイズできます。これらのツールバーはカーソルの位置によっては変わりますが、どのノートを開いているかによっては変わらず、実行できるのはコマンドだけです。Note Toolbar は、モバイルでもデスクトップでも、ノートによって変わる操作のためのものです：
+
+- ファイル名、パス、プロパティなどに基づいて、ノートごとに異なるツールバーを表示できます。デイリーノート、プロジェクトノート、会議ノートに、それぞれ専用の操作を持たせられます。
+- コマンドだけでなく、ファイル、フォルダ、ウェブサイト/URI、メニュー、スクリプトにもリンクできます。変数を使ってノートのタイトルやプロパティを差し込めるので、項目自体もノートによって変えられます。
+- コールアウトを使ってノートの中に、プロパティ欄の下に、あるいは Obsidian の各所にツールバーを配置できます。
+- Note Toolbar のコマンドを Obsidian のリボン、下部バー、エディタツールバーに追加すれば、現在のノートの操作を開けます。
+
+ユーザーガイドで[Note Toolbar が他のプラグインとどう違うか](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/What-makes-Note-Toolbar-different-from-other-plugins%3F)をご覧ください。
 
 # 翻訳 🌐
 
@@ -123,7 +141,7 @@ Note ToolbarのUIとStyle Settingsのオプションは、以下の言語でも�
 4. 設定を閉じて、_ノートを開きます_ 。
 5. `notetoolbar`プロパティを追加します。ツールバーの名前に設定します。
 
-プロパティを**使用せずに** ツールバーを表示したい場合は、フォルダ（デイリーノートが保存されている場所など）を新しいツールバーにマッピングしてみてください。
+プロパティを**使用せずに**ツールバーを表示したい場合は、フォルダ（デイリーノートが保存されている場所など）で表示するルールを追加してください。
 
 # 例
 
@@ -133,7 +151,7 @@ Note ToolbarのUIとStyle Settingsのオプションは、以下の言語でも�
 
 # ギャラリー
 
-ギャラリーでは、数回のクリック/タップでツールバーに追加できる **[100個以上のアイテム](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Gallery)を探索** できます。
+ギャラリーでは、数回のクリック/タップでツールバーに追加できる **[130個以上のアイテム](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Gallery)を探索** できます。
 
 ![ギャラリーのスクリーンショット](./docs/images/gallery.png)
 

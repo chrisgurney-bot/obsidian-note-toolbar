@@ -1,10 +1,12 @@
 ![Note Toolbar Obsidian Plugin](./docs/images/readme_banner.png)
 
-[![GitHub Release](https://img.shields.io/github/v/release/chrisgurney/obsidian-note-toolbar?sort=semver)](https://github.com/chrisgurney/obsidian-note-toolbar/releases/latest) [![GitHub Release](https://img.shields.io/github/v/release/chrisgurney/obsidian-note-toolbar?include_prereleases&label=latest)](https://github.com/chrisgurney/obsidian-note-toolbar/releases) [![Obsidian Downloads](https://img.shields.io/badge/dynamic/json?logo=obsidian&color=%23483699&label=downloads&query=%24%5B%22note-toolbar%22%5D.downloads&url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json)](https://obsidian.md/plugins?id=note-toolbar) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [!["Buy Me A Coffee"](https://img.shields.io/badge/-buy_me_a%C2%A0coffee-gray?logo=buy-me-a-coffee)](https://www.buymeacoffee.com/cheznine)
+[![GitHub Release](https://img.shields.io/github/v/release/chrisgurney/obsidian-note-toolbar?sort=semver)](https://github.com/chrisgurney/obsidian-note-toolbar/releases/latest) [![GitHub Release](https://img.shields.io/github/v/release/chrisgurney/obsidian-note-toolbar?include_prereleases&label=latest)](https://github.com/chrisgurney/obsidian-note-toolbar/releases) [![Obsidian Downloads](https://img.shields.io/badge/dynamic/json?logo=obsidian&color=%23483699&label=downloads&query=%24%5B%22note-toolbar%22%5D.downloads&url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json)](https://obsidian.md/plugins?id=note-toolbar) [![License](https://img.shields.io/badge/license-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html) [!["Buy Me A Coffee"](https://img.shields.io/badge/-buy_me_a%C2%A0coffee-gray?logo=buy-me-a-coffee)](https://www.buymeacoffee.com/cheznine)
 
 **[English](./README.md) | [中文文档](./README-ZH.md) | [日本語](./README-JA.md)**
 
-这是一个为 [Obsidian](https://obsidian.md) 设计的笔记工具栏插件，用于创建基于上下文感知的工具栏（根据当前笔记灵活显示不同的操作项）；工具栏提供执行命令、快速跳转库内文件/文件夹、打开网站/URI、显示菜单甚至运行脚本（支持 Dataview, Templater 和 JavaScript）等功能。
+这款为 [Obsidian](https://obsidian.md) 设计的 Note Toolbar 插件，让你可以为笔记创建上下文感知的工具栏。可以根据笔记、文件夹或属性显示不同的工具栏，工具项可链接到命令、文件和文件夹、网站/URI、菜单和脚本（Dataview、Templater 和 JavaScript）。工具栏可以显示在笔记内部，也可以显示在 Obsidian 界面的其他位置，桌面端和移动端均可使用。
+
+只想把常用命令放在 Obsidian 的底部栏或编辑器工具栏里？Obsidian 内置的自定义功能已经可以做到。Note Toolbar 适用于随笔记变化的操作。[了解 Note Toolbar 有何不同](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/What-makes-Note-Toolbar-different-from-other-plugins%3F)。
 
 > 最新动态？查看 [发布说明](https://github.com/chrisgurney/obsidian-note-toolbar/releases)
 > 
@@ -13,16 +15,29 @@
 **快速跳转：**
 
 - [功能](#功能)
+- [为什么选择 Note Toolbar](#note-toolbar-有何不同)
 - [安装](#安装)
 - [快速入门 🚀](#快速入门-)
 - [示例库](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Gallery)
 - [用户指南](https://github.com/chrisgurney/obsidian-note-toolbar/wiki)
 
-![粘性工具栏演示](./docs/images/note_toolbar_demo.gif)
+# 截图
 
-针对移动端的更多选项：
+*属性区域下方的每日笔记工具栏。滚动时工具栏可固定在顶部：*
 
-![移动端工具栏访问方式](./docs/images/mobile_options.png)
+<img width="600" src="./docs/images/note_toolbar_demo.gif" title="属性区域下方的每日笔记工具栏，滚动时固定在顶部"/>
+
+*选中文本时显示工具栏：*
+
+<img width="600" src="./docs/images/demo_text_toolbar.gif" title="选中文本时显示工具栏"/>
+
+*用标注（callout）在笔记内的任意位置放置工具栏：*
+
+<img width="600" src="./docs/images/callout_examples_nomarkup.png" title="用标注放置在笔记内的工具栏"/>
+
+*从标签栏打开当前笔记的工具栏：*
+
+<img width="600" src="./docs/images/demo_pos_tabbar.png" title="从标签栏打开当前笔记的工具栏"/>
 
 # 功能
 
@@ -52,6 +67,17 @@ _🏆 荣获 2024 年度 Obsidian 新星插件（亚军）_
 - [Note Toolbar API](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Note-Toolbar-API)：提供插件 API，可支持增强的提示和交互界面
 
 
+
+# Note Toolbar 有何不同
+
+在手机上，Obsidian 允许你用常用命令自定义底部栏和编辑器工具栏。这些工具栏可以根据光标位置变化，但不能根据你所在的笔记变化，而且只能运行命令。Note Toolbar 适用于随笔记变化的操作，移动端和桌面端均可使用：
+
+- 根据文件名、路径、属性等，为不同笔记显示不同工具栏。每日笔记、项目笔记和会议笔记可以各自拥有不同的操作。
+- 不只是命令，还可链接到文件、文件夹、网站/URI、菜单和脚本。使用变量代入笔记的标题或属性，工具项也可以随笔记变化。
+- 用标注将工具栏放在笔记内部、属性区域下方，或 Obsidian 界面的其他位置。
+- 将 Note Toolbar 命令添加到 Obsidian 的功能区（ribbon）、底部栏或编辑器工具栏，即可打开当前笔记的操作。
+
+在用户指南中[了解 Note Toolbar 与其他插件有何不同](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/What-makes-Note-Toolbar-different-from-other-plugins%3F)。
 
 # 多语言支持 🌐
 
@@ -104,7 +130,7 @@ _🏆 荣获 2024 年度 Obsidian 新星插件（亚军）_
 2. 为工具栏命名，并添加一个新项目（或从[示例库](https://github.com/chrisgurney/obsidian-note-toolbar/wiki/Gallery)中添加示例项目）
 3. 在笔记中添加 `notetoolbar` 属性，并填写工具栏名称
 
-✨ 你也可以通过插件设置中的「文件夹映射」功能来为不同文件夹内的笔记指定不同工具栏。
+✨ 如果你不想使用属性来显示工具栏，可以添加一条规则，让它在某个文件夹（例如存放每日笔记的文件夹）中显示。
 
 # 示例
 ![每日笔记工具栏示例](./docs/images/example_toolbar_daily_notes.png)
